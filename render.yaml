@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: votes-backend
+    runtime: node
+    plan: free
+    # virginia fica perto do Neon US East (menos latência com o banco)
+    region: virginia
+    branch: main
+    buildCommand: pnpm install && pnpm prisma migrate deploy && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # o Render gera um valor aleatório sozinho
+      - key: JWT_SECRET
+        generateValue: true
+      # sync: false = o Render pede o valor no painel na hora de criar (não fica no git)
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: APP_URL
+        sync: false
