@@ -20,7 +20,7 @@ if (!fs.existsSync(uploadsDir)) {
 }
 
 const existingFiles = fs.readdirSync(uploadsDir)
-console.log("📁 arquivos na pasta uploads:", existingFiles.length > 0 ? existingFiles : "pasta vazia")
+console.log("arquivos na pasta uploads:", existingFiles.length > 0 ? existingFiles : "pasta vazia")
 
 export const app = fastify({ 
   logger: true,
@@ -37,11 +37,10 @@ export const app = fastify({
 app.register(cors, {
   origin: "http://localhost:5173",
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  credentials: true
+  credentials: true,
 })
 
 //////////// WebSocket /////////////
-
 app.register(websocket, {
   options: {
     maxPayload: 1048576, // 1MB
