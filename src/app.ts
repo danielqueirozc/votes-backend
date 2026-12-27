@@ -35,7 +35,8 @@ export const app = fastify({
 // Set (uma estrutura de dados que armazena itens únicos)
 
 app.register(cors, {
-  origin: "http://localhost:5173",
+  // CORS_ORIGIN aceita mais de um domínio separado por vírgula (ex.: url da vercel + localhost)
+  origin: (process.env.CORS_ORIGIN ?? "http://localhost:5173").split(",").map((o) => o.trim()),
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
 })
